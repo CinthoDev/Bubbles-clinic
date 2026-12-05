@@ -70,10 +70,10 @@ function bubbles_clinic_seo_plugin_active() {
     foreach ($active as $plugin) {
         if (strpos($plugin, 'wordpress-seo/') === 0 || strpos($plugin, 'seo-by-rank-math/') === 0 || strpos($plugin, 'all-in-one-seo-pack/') === 0 || strpos($plugin, 'autodescription/') === 0) return true;
     }
-    return class_exists('WPSEO_Options') || class_exists('RankMath\\\\Helper') || defined('AIOSEO_VERSION') || function_exists('the_seo_framework');
+    return class_exists('WPSEO_Options') || defined('RANK_MATH_VERSION') || defined('AIOSEO_VERSION') || function_exists('the_seo_framework');
 }
 function bubbles_clinic_document_title($title) {
-    return is_front_page() ? 'Bubbles Family Clinic | Family Healthcare in Ntinda, Kampala' : $title;
+    return (!bubbles_clinic_seo_plugin_active() && is_front_page()) ? 'Bubbles Family Clinic | Family Healthcare in Ntinda, Kampala' : $title;
 }
 add_filter('pre_get_document_title', 'bubbles_clinic_document_title', 20);
 
