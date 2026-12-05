@@ -10,7 +10,7 @@ function bubbles_clinic_setup() {
 add_action('after_setup_theme', 'bubbles_clinic_setup');
 
 function bubbles_clinic_assets() {
-    wp_enqueue_style('bubbles-clinic-style', get_stylesheet_uri(), array(), '1.0.0');
+    wp_enqueue_style('bubbles-clinic-style', get_stylesheet_uri(), array(), '1.1.0');
     wp_enqueue_script('bubbles-clinic-script', get_template_directory_uri() . '/assets/js/theme.js', array(), '1.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'bubbles_clinic_assets');
