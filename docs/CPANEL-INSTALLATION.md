@@ -2,22 +2,24 @@
 
 This repository contains the custom WordPress theme, not WordPress core. Keep WordPress core and live configuration out of GitHub. The repository is public, so never commit database credentials, SMTP passwords, WordPress salts, backups, or patient information.
 
-## 1. Prepare the domain in cPanel
-1. Confirm the clinic domain points to this cPanel account.
-2. In cPanel, open **Domains** and confirm the domain's document root. For the primary domain this is commonly `public_html`; addon domains may use a different directory.
-3. Enable a free SSL certificate (typically AutoSSL / Let's Encrypt, depending on the host) and verify the domain loads over HTTPS.
-4. Confirm the hosting account has a supported PHP version and a MySQL/MariaDB database service. Use the PHP version recommended by the current WordPress requirements and available from the host.
+## 1. Prepare the production domain in cPanel
+The selected production address is **https://clinic.mapasha.africa**. The previously discussed `bubbles.mapasha.africa` address has been superseded.
+1. In cPanel → Domains, add or confirm `clinic.mapasha.africa` and note its exact document root.
+2. In the DNS zone for `mapasha.africa`, verify the `clinic` record points to the hosting server using the exact target supplied by the hosting provider. Do not guess an IP address.
+3. Allow DNS to propagate and confirm the domain resolves to this cPanel account.
+4. Enable a free SSL certificate (typically AutoSSL / Let's Encrypt, depending on the host) and verify `https://clinic.mapasha.africa` loads securely.
+5. Confirm the hosting account has a supported PHP version and a MySQL/MariaDB database service. Use the PHP version recommended by the current WordPress requirements and available from the host.
 
 ## 2. Install WordPress
 Recommended method: cPanel **Softaculous Apps Installer** or the host's WordPress Manager.
 1. Open Softaculous → WordPress → Install.
-2. Select the clinic domain and leave the installation directory blank to install at the domain root.
+2. Select domain `clinic.mapasha.africa` and leave the installation directory blank to install at the domain root.
 3. Set the site name to **Bubbles Family Clinic**.
 4. Create a unique administrator username (not `admin`) and a long, unique password.
 5. Use a valid clinic administrator email address.
 6. Allow the installer to create a new database and database user with a unique password.
-7. Enable HTTPS if the installer offers that option.
-8. Complete installation and sign in at `https://YOUR-DOMAIN/wp-admin/`.
+7. Enable HTTPS if the installer offers that option and SSL is already active.
+8. Complete installation and sign in at `https://clinic.mapasha.africa/wp-admin/`.
 
 If Softaculous is unavailable, use the hosting provider's WordPress installation tool or install the official WordPress package manually. Do not upload a WordPress core copy from this repository.
 
@@ -82,8 +84,9 @@ WordPress `wp_mail()` may not deliver reliably without SMTP.
 - No payment, patient portal, medical records, or clinical data capture is included.
 
 ## Required details before production deployment
-- Exact domain name and whether it is the primary or an addon domain
+- Confirmation that `clinic.mapasha.africa` is added in cPanel and its DNS resolves correctly
 - cPanel WordPress document root (directory path shown in cPanel Domains)
+- Confirmation that SSL is active for the new domain
 - Confirmation that Softaculous/WordPress Manager is available
 - Clinic administrator email address
 - Final clinic logo asset and confirmed clinic contact details
