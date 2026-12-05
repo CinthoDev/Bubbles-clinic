@@ -1,6 +1,0 @@
----
-deployment:
-  tasks:
-    - export DEPLOYPATH=/home/jeydgxni/clinic.mapasha.africa/wp-content/themes/bubbles-clinic/
-    - /bin/mkdir -p /home/jeydgxni/clinic.mapasha.africa/wp-content/themes/bubbles-clinic/
-    - /bin/cp -R /home/jeydgxni/Bubbles-clinic/wp-content/themes/bubbles-clinic/. /home/jeydgxni/clinic.mapasha.africa/wp-content/themes/bubbles-clinic/
