@@ -1,0 +1,17 @@
+{
+  "name": "Bubbles Family Clinic",
+  "short_name": "Bubbles Clinic",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#15345b",
+  "icons": [
+    {
+      "src": "/wp-content/themes/bubbles-clinic/assets/images/bubbles-clinic-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
