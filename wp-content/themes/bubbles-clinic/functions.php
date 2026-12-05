@@ -82,22 +82,22 @@ function bubbles_clinic_head_metadata() {
     if (!bubbles_clinic_seo_plugin_active() && is_front_page()) {
         $description = 'Looking for a family clinic in Ntinda, Kampala? Bubbles Family Clinic offers check-ups, paediatric care, immunisation, wound care and laboratory testing.';
         $canonical = home_url('/');
-        echo '<meta name="description" content="' . esc_attr($description) . '">' . "\\n";
-        echo '<link rel="canonical" href="' . esc_url($canonical) . '">' . "\\n";
-        echo '<meta property="og:type" content="website">' . "\\n";
-        echo '<meta property="og:site_name" content="Bubbles Family Clinic">' . "\\n";
-        echo '<meta property="og:title" content="Bubbles Family Clinic | Family Healthcare in Ntinda, Kampala">' . "\\n";
-        echo '<meta property="og:description" content="' . esc_attr($description) . '">' . "\\n";
-        echo '<meta property="og:url" content="' . esc_url($canonical) . '">' . "\\n";
-        echo '<meta name="twitter:card" content="summary">' . "\\n";
-        echo '<meta name="twitter:title" content="Bubbles Family Clinic | Family Healthcare in Ntinda, Kampala">' . "\\n";
-        echo '<meta name="twitter:description" content="' . esc_attr($description) . '">' . "\\n";
+        echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
+        echo '<link rel="canonical" href="' . esc_url($canonical) . '">' . "\n";
+        echo '<meta property="og:type" content="website">' . "\n";
+        echo '<meta property="og:site_name" content="Bubbles Family Clinic">' . "\n";
+        echo '<meta property="og:title" content="Bubbles Family Clinic | Family Healthcare in Ntinda, Kampala">' . "\n";
+        echo '<meta property="og:description" content="' . esc_attr($description) . '">' . "\n";
+        echo '<meta property="og:url" content="' . esc_url($canonical) . '">' . "\n";
+        echo '<meta name="twitter:card" content="summary">' . "\n";
+        echo '<meta name="twitter:title" content="Bubbles Family Clinic | Family Healthcare in Ntinda, Kampala">' . "\n";
+        echo '<meta name="twitter:description" content="' . esc_attr($description) . '">' . "\n";
     }
     remove_action('wp_head', 'wp_site_icon', 99);
-    echo '<link rel="icon" href="' . esc_url($icon) . '" type="image/svg+xml">' . "\\n";
-    echo '<link rel="shortcut icon" href="' . esc_url($icon) . '" type="image/svg+xml">' . "\\n";
-    echo '<link rel="apple-touch-icon" href="' . esc_url($icon) . '">' . "\\n";
-    echo '<link rel="manifest" href="' . esc_url(get_template_directory_uri() . '/site.webmanifest') . '">' . "\\n";
+    echo '<link rel="icon" href="' . esc_url($icon) . '" type="image/svg+xml">' . "\n";
+    echo '<link rel="shortcut icon" href="' . esc_url($icon) . '" type="image/svg+xml">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($icon) . '">' . "\n";
+    echo '<link rel="manifest" href="' . esc_url(get_template_directory_uri() . '/site.webmanifest') . '">' . "\n";
 }
 add_action('wp_head', 'bubbles_clinic_head_metadata', 1);
 
@@ -111,6 +111,6 @@ function bubbles_clinic_local_business_schema() {
         'address' => array('@type' => 'PostalAddress', 'streetAddress' => get_theme_mod('bubbles_address', 'Ntinda Kigoowa Road, near Ntinda Hospital'), 'addressLocality' => 'Kampala', 'addressCountry' => 'UG'),
         'areaServed' => array('@type' => 'City', 'name' => 'Kampala')
     );
-    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\\n";
+    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
 add_action('wp_head', 'bubbles_clinic_local_business_schema', 20);
